@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StageFinder · Mes options de stage</title>
+  <meta name="description" content="Rassemblez vos opportunités de stage dans un catalogue clair : contact, adresse, téléphone, e-mail et site web sur chaque fiche.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M24 22v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M14 34h36' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=20261210-7">
+  <link rel="stylesheet" href="css/darkroom.css?v=20261210-8">
+</head>
+<body data-title="StageFinder · Mes options de stage" data-theme-color="#0a0a0a">
+  <a class="skip-link" href="#catalogue">Aller au catalogue</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="StageFinder, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="13" rx="3"></rect>
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"></path>
+            <path d="M10 12v2h4v-2"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Stage<span>Finder</span></span>
+      </a>
+      <span class="darkroom-tag" aria-hidden="true">Darkroom / Édition 2026</span>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="exportBtn" type="button" title="Exporter le catalogue en JSON">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          <span class="btn-text">Exporter</span>
+        </button>
+        <button class="btn btn-ghost" id="importBtn" type="button" title="Importer un catalogue JSON">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path></svg>
+          <span class="btn-text">Importer</span>
+        </button>
+        <input id="importInput" type="file" accept=".json,application/json" hidden>
+        <button class="btn btn-primary" id="addBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          <span class="btn-text-long">Ajouter un stage</span>
+          <span class="btn-text-short">Ajouter</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container tabs-row">
+      <nav class="view-tabs" role="tablist" aria-label="Sections du site">
+        <button class="view-tab is-active" id="tabCatalogue" type="button" role="tab" aria-selected="true" aria-controls="catalogueView" data-view="catalogue">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"></path></svg>
+          <span>Mon catalogue</span>
+        </button>
+        <button class="view-tab" id="tabSearch" type="button" role="tab" aria-selected="false" aria-controls="searchView" data-view="search" tabindex="-1">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+          <span>Recherche d'offres</span>
+        </button>
+        <span class="tab-thumb" aria-hidden="true"></span>
+      </nav>
+    </div>
+
+    <div id="catalogueView" class="view" role="tabpanel" aria-labelledby="tabCatalogue">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Mon catalogue de stages</p>
+          <h1>Mes options<br><span class="gradient-text">de stage</span></h1>
+          <p class="hero-lead">Rassemblez toutes vos opportunités dans un seul espace. Chaque fiche garde le contact, l'adresse, le téléphone et le site web, avec une proposition de mail prête à copier et un suivi de vos envois, relances et réponses.</p>
+          <div class="stats" aria-label="Statistiques du catalogue et suivi des demandes">
+            <div class="stat"><strong id="statStages">0</strong><span id="statStagesLabel">stages</span></div>
+            <div class="stat"><strong id="statSectors">0</strong><span id="statSectorsLabel">secteurs</span></div>
+            <div class="stat"><strong id="statCities">0</strong><span id="statCitiesLabel">villes</span></div>
+            <div class="stat"><strong id="statSent">0</strong><span id="statSentLabel">envoyés</span></div>
+            <div class="stat"><strong id="statFollowup">0</strong><span id="statFollowupLabel">relancés</span></div>
+            <div class="stat"><strong id="statWaiting">0</strong><span id="statWaitingLabel">en attente</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="spin-mark">✳</span>
+          <div class="hero-orb"></div>
+          <div class="preview-card preview-back">
+            <div class="pv-back-row"><span class="pv-avatar pv-avatar-teal">H</span><span class="pv-lines"><i></i><i class="short"></i></span></div>
+            <div class="pv-back-lines"><i></i><i></i><i class="short"></i></div>
+          </div>
+          <div class="preview-card preview-front">
+            <div class="pv-head">
+              <span class="pv-avatar">P</span>
+              <div class="pv-titles">
+                <strong>Studio Pixelis</strong>
+                <small>UX/UI Designer · Bordeaux</small>
+              </div>
+            </div>
+            <div class="pv-tags"><span class="pv-tag">Design &amp; Créatif</span><span class="pv-tag pv-tag-muted">Stage · 4 mois</span></div>
+            <ul class="pv-meta">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+                12 quai des Chartrons, Bordeaux
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"></path></svg>
+                www.studiopixelis.fr
+              </li>
+            </ul>
+            <div class="pv-contact-row">
+              <span class="pv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z"></path></svg> Téléphone</span>
+              <span class="pv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg> E-mail</span>
+              <span class="pv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"></path></svg> Site web</span>
+            </div>
+          </div>
+          <span class="hero-chip chip-phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z"></path></svg>
+            Appel direct
+          </span>
+          <span class="hero-chip chip-mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            Mail prêt à envoyer
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue container" id="catalogue" aria-labelledby="catalogueTitle">
+      <h2 class="sr-only" id="catalogueTitle">Catalogue des stages</h2>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+          <label class="sr-only" for="searchInput">Rechercher un stage</label>
+          <input id="searchInput" type="search" placeholder="Rechercher une entreprise, un stage, une ville…" autocomplete="off">
+          <button class="search-clear" id="clearSearch" type="button" aria-label="Effacer la recherche" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+
+        <div class="filters">
+          <label class="select-field" for="sectorFilter">
+            <span>Secteur</span>
+            <select id="sectorFilter">
+              <option value="all">Tous les secteurs</option>
+            </select>
+          </label>
+          <label class="select-field" for="cityFilter">
+            <span>Ville</span>
+            <select id="cityFilter">
+              <option value="all">Toutes les villes</option>
+            </select>
+          </label>
+          <label class="select-field" for="statusFilter">
+            <span>Suivi</span>
+            <select id="statusFilter">
+              <option value="all">Tous les suivis</option>
+            </select>
+          </label>
+          <label class="select-field" for="sortSelect">
+            <span>Trier par</span>
+            <select id="sortSelect">
+              <option value="recent">Ajout récent</option>
+              <option value="deadline">Date limite</option>
+              <option value="title">Intitulé (A–Z)</option>
+              <option value="company">Entreprise (A–Z)</option>
+              <option value="city">Ville (A–Z)</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost reset-btn" id="resetFilters" type="button" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p id="resultsCount" aria-live="polite"></p>
+        <p class="save-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          Sauvegarde automatique dans ce navigateur
+        </p>
+      </div>
+
+      <div id="stageGrid" class="grid"></div>
+
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path><path d="M3 12h18"></path><path d="M10 12v2h4v-2"></path></svg>
+        </div>
+        <h2 id="emptyTitle">Votre catalogue est vide</h2>
+        <p id="emptyText">Ajoutez votre première opportunité pour garder ses coordonnées sous la main.</p>
+        <button class="btn btn-primary" id="emptyAction" type="button" data-mode="add">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          <span id="emptyActionLabel">Ajouter un stage</span>
+        </button>
+      </div>
+    </section>
+    </div>
+
+    <div id="searchView" class="view" role="tabpanel" aria-labelledby="tabSearch" hidden>
+      <section class="search-hero">
+        <div class="container search-hero-inner">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Recherche d'offres</p>
+          <h1>Trouvez l'offre,<br><span class="gradient-text">créez la fiche.</span></h1>
+          <p class="search-lead">Interrogez Jooble, puis ajoutez une offre au catalogue en un clic. L'entreprise, l'intitulé, la ville et le lien de l'annonce sont repris dans le formulaire.</p>
+        </div>
+      </section>
+
+      <section class="search-shell container" aria-labelledby="searchPanelTitle">
+        <h2 class="sr-only" id="searchPanelTitle">Rechercher des offres Jooble</h2>
+
+        <form class="search-panel" id="jobSearchForm" novalidate>
+          <div class="search-panel-grid">
+            <div class="field field-key">
+              <label for="joobleKey">Clé API Jooble</label>
+              <div class="key-row">
+                <input id="joobleKey" type="password" autocomplete="off" spellcheck="false" placeholder="Collez votre clé Jooble">
+                <button class="btn btn-ghost key-toggle" id="toggleKey" type="button" aria-pressed="false">Afficher</button>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+              <p class="field-note">Gratuite sur <a href="https://fr.jooble.org/api/about" target="_blank" rel="noopener noreferrer">fr.jooble.org/api/about</a>. Elle reste dans ce navigateur.</p>
+            </div>
+
+            <div class="field">
+              <label for="jobKeywords">Mots-clés</label>
+              <input id="jobKeywords" type="search" maxlength="120" value="stage développeur" autocomplete="off" required>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="jobLocation">Lieu</label>
+              <input id="jobLocation" type="text" maxlength="120" value="Nevers" autocomplete="off" required>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field-submit">
+              <span class="field-spacer" aria-hidden="true">Rechercher</span>
+              <button class="btn btn-primary" type="submit" id="jobSearchBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+                <span id="jobSearchBtnLabel">Rechercher</span>
+              </button>
+            </div>
+          </div>
+
+          <details class="proxy-details" id="proxyDetails">
+            <summary>Le navigateur est bloqué ? Utilisez le relais local</summary>
+            <div class="proxy-body">
+              <div class="field">
+                <label for="proxyUrl">Adresse du relais (facultatif)</label>
+                <input id="proxyUrl" type="text" maxlength="200" placeholder="http://localhost:8787" autocomplete="off" spellcheck="false">
+              </div>
+              <p class="field-note">Laissez vide pour appeler Jooble directement. Sinon, lancez <code>node jooble-proxy.js</code> dans le dossier du site, puis indiquez ici l'adresse affichée. Le relais ne fonctionne que lorsque le site est ouvert en local.</p>
+            </div>
+          </details>
+        </form>
+
+        <div class="job-status" id="jobStatus" role="status" aria-live="polite"></div>
+
+        <div class="search-steps" id="searchSteps">
+          <div class="search-step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div><strong>Demandez une clé</strong><p>Remplissez le formulaire Jooble. La clé arrive par e-mail en quelques minutes.</p></div>
+          </div>
+          <div class="search-step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div><strong>Cherchez une offre</strong><p>Entrez des mots-clés et un lieu, puis lancez la recherche.</p></div>
+          </div>
+          <div class="search-step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div><strong>Créez la fiche</strong><p>Le formulaire reprend l'entreprise, l'intitulé, la ville et le lien. Vérifiez, puis enregistrez.</p></div>
+          </div>
+        </div>
+
+        <div class="job-results" id="jobResults"></div>
+        <div class="job-more" id="jobMore" hidden>
+          <button class="btn btn-ghost" id="jobMoreBtn" type="button">Voir plus d'offres</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Stages ✳ Candidatures ✳ Suivi ✳ 2026 ✳</span>
+      <span>Stages ✳ Candidatures ✳ Suivi ✳ 2026 ✳</span>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><strong>StageFinder</strong><span class="footer-note">Vos fiches restent enregistrées dans ce navigateur.</span></p>
+      <p class="footer-tech">Darkroom / 2026</p>
+    </div>
+  </footer>
+
+  <!-- Formulaire d'ajout et de modification -->
+  <div class="modal" id="stageModal" hidden>
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-dialog" id="stageDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div>
+          <p class="modal-kicker" id="modalKicker">Nouvelle opportunité</p>
+          <h2 id="modalTitle">Ajouter un stage</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </header>
+
+      <form id="stageForm" novalidate>
+        <div class="modal-body" id="modalBody">
+          <p class="form-hint">Les champs marqués <span class="req">*</span> sont obligatoires. Les coordonnées sont facultatives, mais rendent la fiche plus utile.</p>
+
+          <div class="form-grid">
+            <h3 class="form-section">L'opportunité</h3>
+
+            <div class="field">
+              <label for="fCompany">Entreprise / organisation <span class="req">*</span></label>
+              <input id="fCompany" name="company" type="text" maxlength="120" placeholder="Ex. Maison Lumière" required>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="fTitle">Intitulé du stage <span class="req">*</span></label>
+              <input id="fTitle" name="title" type="text" maxlength="120" placeholder="Ex. Assistant·e marketing digital" required>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="fSector">Secteur</label>
+              <select id="fSector" name="sector"></select>
+            </div>
+
+            <div class="field">
+              <label for="fCity">Ville <span class="req">*</span></label>
+              <input id="fCity" name="city" type="text" maxlength="80" list="citySuggestions" placeholder="Ex. Lyon" required>
+              <datalist id="citySuggestions"></datalist>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="fAddress">Adresse complète</label>
+              <input id="fAddress" name="address" type="text" maxlength="200" placeholder="Ex. 14 rue de la République, 69002 Lyon">
+            </div>
+
+            <h3 class="form-section">Contact &amp; liens</h3>
+
+            <div class="field">
+              <label for="fPhone">Téléphone</label>
+              <input id="fPhone" name="phone" type="tel" maxlength="40" placeholder="Ex. 04 99 00 12 34">
+            </div>
+
+            <div class="field">
+              <label for="fEmail">E-mail</label>
+              <input id="fEmail" name="email" type="email" maxlength="120" placeholder="Ex. stages@entreprise.fr">
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field-full">
+              <label for="fWebsite">Site web</label>
+              <input id="fWebsite" name="website" type="text" inputmode="url" maxlength="200" placeholder="Ex. www.entreprise.fr">
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field-full">
+              <label for="fJobUrl">Lien de l'offre</label>
+              <input id="fJobUrl" name="jobUrl" type="text" inputmode="url" maxlength="500" placeholder="Ex. https://fr.jooble.org/jdp/12345">
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <h3 class="form-section">Détails</h3>
+
+            <div class="field">
+              <label for="fDuration">Durée</label>
+              <input id="fDuration" name="duration" type="text" maxlength="40" placeholder="Ex. 6 mois">
+            </div>
+
+            <div class="field">
+              <label for="fCompensation">Rémunération</label>
+              <input id="fCompensation" name="compensation" type="text" maxlength="60" placeholder="Ex. 1 200 € / mois">
+            </div>
+
+            <div class="field">
+              <label for="fStartDate">Début du stage</label>
+              <input id="fStartDate" name="startDate" type="date">
+            </div>
+
+            <div class="field">
+              <label for="fDeadline">Candidater avant le</label>
+              <input id="fDeadline" name="deadline" type="date">
+            </div>
+
+            <div class="field field-full">
+              <label for="fDescription">Description</label>
+              <textarea id="fDescription" name="description" rows="4" maxlength="1200" placeholder="Missions, équipe, conditions… Notez ce qui compte pour vous."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <footer class="modal-footer">
+          <button class="btn btn-ghost" type="button" data-close-modal>Annuler</button>
+          <button class="btn btn-primary" type="submit" id="submitBtn">Ajouter au catalogue</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Proposition de mail -->
+  <div class="modal" id="mailModal" hidden>
+    <div class="modal-overlay" data-close-mail></div>
+    <div class="modal-dialog mail-dialog" id="mailDialog" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+      <header class="modal-header">
+        <div>
+          <p class="modal-kicker">Candidature</p>
+          <h2 id="mailTitle">Proposition de mail</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-mail aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </header>
+
+      <div class="modal-body mail-body">
+        <div class="mail-recipient">
+          <span class="mail-recipient-label">À</span>
+          <span id="mailRecipient">—</span>
+        </div>
+
+        <div class="mail-variants" role="group" aria-label="Type de mail">
+          <button class="mail-variant is-active" id="mailVariantInitial" type="button" data-variant="initial" aria-pressed="true" data-keep-focus>Première candidature</button>
+          <button class="mail-variant" id="mailVariantFollowup" type="button" data-variant="relance" aria-pressed="false" data-keep-focus>Relance</button>
+        </div>
+
+        <div class="mail-dates">
+          <div class="field">
+            <label for="fMailStart">Stage cherché, début</label>
+            <input id="fMailStart" type="date">
+          </div>
+          <div class="field">
+            <label for="fMailEnd">Stage cherché, fin</label>
+            <input id="fMailEnd" type="date">
+            <span class="field-error">La date de fin est avant la date de début.</span>
+          </div>
+        </div>
+
+        <details class="mail-sender" id="mailSender">
+          <summary>Vos coordonnées <span>gardées pour les prochains mails</span></summary>
+          <div class="mail-sender-grid">
+            <div class="field">
+              <label for="fSenderName">Prénom et nom</label>
+              <input id="fSenderName" type="text" maxlength="80" placeholder="Ex. Camille Martin" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fSenderCourse">Formation</label>
+              <input id="fSenderCourse" type="text" maxlength="100" placeholder="Ex. BTS Communication, 2e année">
+            </div>
+            <div class="field">
+              <label for="fSenderPhone">Téléphone</label>
+              <input id="fSenderPhone" type="tel" maxlength="40" placeholder="Ex. 06 12 34 56 78" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="fSenderEmail">E-mail</label>
+              <input id="fSenderEmail" type="email" maxlength="120" placeholder="Ex. camille.martin@mail.fr" autocomplete="email">
+            </div>
+          </div>
+        </details>
+
+        <div class="field">
+          <label for="mailSubject">Objet</label>
+          <input id="mailSubject" type="text" maxlength="200">
+        </div>
+
+        <div class="field">
+          <label for="mailBody">Texte du mail</label>
+          <textarea id="mailBody" rows="16" spellcheck="true"></textarea>
+        </div>
+
+        <div class="mail-draft-bar" id="mailDraftBar" hidden>
+          <span>Texte personnalisé : vos modifications sont gardées.</span>
+          <button class="btn btn-ghost btn-sm" id="mailRegenerateBtn" type="button">Régénérer le texte</button>
+        </div>
+
+        <div class="field">
+          <label for="mailFileInput">Pièces jointes (facultatif)</label>
+          <button class="mail-dropzone" id="mailDropzone" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+            <span class="mail-dropzone-title">Glissez vos fichiers ici</span>
+            <span class="mail-dropzone-sub">ou cliquez pour les choisir — CV, portfolio, lettre de motivation</span>
+          </button>
+          <input id="mailFileInput" type="file" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.png,.jpg,.jpeg,.webp" hidden>
+          <ul class="mail-files" id="mailFileList" hidden></ul>
+          <p class="mail-hint">Votre messagerie ne reçoit pas les fichiers par le lien : joignez-les au mail avant l'envoi. Le texte les mentionne déjà.</p>
+        </div>
+
+        <p class="mail-hint">L'objet et le texte suivent vos options tant que vous ne les modifiez pas. Après une modification, ils sont gardés : utilisez « Régénérer le texte » pour repartir du modèle.</p>
+      </div>
+
+      <footer class="modal-footer mail-footer">
+        <a class="btn btn-ghost" id="mailOpen" href="#" target="_blank" rel="noopener noreferrer">Ouvrir dans ma messagerie</a>
+        <button class="btn btn-primary" id="mailCopyBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"></path></svg>
+          Copier le mail
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Confirmation de suppression / import -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-overlay" data-confirm-cancel></div>
+    <div class="modal-dialog confirm-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <header class="modal-header">
+        <div>
+          <p class="modal-kicker">Confirmation</p>
+          <h2 id="confirmTitle">Supprimer cette fiche ?</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-confirm-cancel aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </header>
+      <p class="confirm-body" id="confirmText"></p>
+      <footer class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-confirm-cancel>Annuler</button>
+        <button class="btn btn-primary" type="button" id="confirmOk">Confirmer</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/data.js?v=20261210-2" defer></script>
+  <script src="js/app.js?v=20261210-8" defer></script>
+  <script>
+    (() => {
+      const nav = document.querySelector(".view-tabs");
+      const thumb = nav ? nav.querySelector(".tab-thumb") : null;
+      if (!nav || !thumb) return;
+
+      const move = () => {
+        const active = nav.querySelector(".view-tab.is-active");
+        if (!active) return;
+        const navRect = nav.getBoundingClientRect();
+        const tabRect = active.getBoundingClientRect();
+        thumb.style.width = `${Math.round(tabRect.width)}px`;
+        thumb.style.transform = `translateX(${Math.round(tabRect.left - navRect.left - 6)}px)`;
+      };
+      const later = () => requestAnimationFrame(() => requestAnimationFrame(move));
+
+      document.querySelectorAll(".view-tab").forEach((tab) => tab.addEventListener("click", later));
+      window.addEventListener("resize", move);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(move);
+      later();
+    })();
+  </script>
+</body>
+</html>
